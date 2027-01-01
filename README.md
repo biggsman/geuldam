@@ -84,8 +84,8 @@ winget install Git.Git
 ### 2. Get the source and install dependencies
 
 ```powershell
-git clone https://github.com/biggsman/mdnote.git
-cd mdnote
+git clone https://github.com/biggsman/geuldam.git
+cd geuldam
 npm install
 ```
 
@@ -108,7 +108,7 @@ Editing files under `src/` reloads the window automatically.
 ## Project structure
 
 ```
-mdnote/
+geuldam/
 ├─ index.html              # Page skeleton (sidebar + editor + status bar)
 ├─ src/
 │  ├─ main.js              # File operations, shortcuts, sidebar, outline, printing

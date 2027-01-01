@@ -83,8 +83,8 @@ winget install Git.Git
 ### 2. 소스 받기와 의존성 설치
 
 ```powershell
-git clone https://github.com/biggsman/mdnote.git
-cd mdnote
+git clone https://github.com/biggsman/geuldam.git
+cd geuldam
 npm install
 ```
 
@@ -107,7 +107,7 @@ npm run tauri dev
 ## 프로젝트 구조
 
 ```
-mdnote/
+geuldam/
 ├─ index.html              # 화면 뼈대 (사이드바 + 편집기 + 상태 표시줄)
 ├─ src/
 │  ├─ main.js              # 파일 작업, 단축키, 사이드바, 개요, 인쇄
