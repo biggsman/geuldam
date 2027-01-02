@@ -1325,6 +1325,28 @@ export const fixFirefoxArrowUpTable = (event: KeyboardEvent, blockElement: false
     return false;
 };
 
+/**
+ * 글담: HTML 이 서식 없이 일반 텍스트를 감싸기만 한 것인지 확인한다.
+ * AI 대화 화면 등에서 복사하면 줄바꿈이 <br> 이 아닌 글자(\n) 그대로 들어 있는데(white-space: pre-wrap),
+ * 이를 HTML 로 변환하면 줄바꿈이 모두 공백이 되므로 이때는 일반 텍스트를 붙여넣어야 한다.
+ */
+const isPlainTextHTML = (html: string, text: string) => {
+    const normalize = (value: string) => value.replace(/\r\n?/g, "\n").replace(/[ \t\u00a0]+/g, " ")
+        .replace(/ ?\n ?/g, "\n").trim();
+    const plain = normalize(text);
+    if (!plain.includes("\n")) {
+        return false;
+    }
+    const tempElement = document.createElement("div");
+    tempElement.innerHTML = html;
+    // 제목·목록·굵게·링크 등 서식이 있거나 문단이 여러 개면 HTML 로 변환해야 한다.
+    if (tempElement.querySelector(":not(span):not(font):not(p):not(div)")) {
+        return false;
+    }
+    const blocks = Array.from(tempElement.querySelectorAll("p, div")).filter((e) => !e.querySelector("p, div"));
+    return blocks.length <= 1 && normalize(tempElement.textContent) === plain;
+};
+
 export const paste = async (vditor: IVditor, event: (ClipboardEvent | DragEvent) & {target: HTMLElement}, callback: {
     pasteCode(code: string): void,
 }) => {
@@ -1477,6 +1499,9 @@ export const paste = async (vditor: IVditor, event: (ClipboardEvent | DragEvent)
     } else if (code) {
         callback.pasteCode(code);
     } else {
+        if (isPlainTextHTML(textHTML, textPlain)) {
+            textHTML = "";
+        }
         if (textHTML.trim() !== "") {
             const tempElement = document.createElement("div");
             tempElement.innerHTML = textHTML;
